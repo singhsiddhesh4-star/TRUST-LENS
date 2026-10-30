@@ -1,0 +1,178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Scan History</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .history-content { padding: 25px; }
+        .history-heading { margin-bottom: 25px; }
+        .history-heading h1 { font-size: 28px; margin: 8px 0; }
+        .history-heading p, .muted { color: #aeb7c2; }
+        .history-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 22px;
+        }
+        .history-card, .history-table {
+            background: #0d1011;
+            border: 1px solid #292f32;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .history-card h2 { font-size: 27px; margin: 10px 0 4px; }
+        .history-table { overflow-x: auto; }
+        .history-table h2 { margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th, td {
+            text-align: left;
+            padding: 15px 12px;
+            border-bottom: 1px solid #292f32;
+            font-size: 13px;
+        }
+        th { color: #aeb7c2; }
+        .risk {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #351517;
+            color: #ff5158;
+        }
+        .risk.low { background: #103024; color: #35df9d; }
+        .risk.medium { background: #382b12; color: #ffc13d; }
+        .history-search {
+            background: #090c0d;
+            color: white;
+            border: 1px solid #353a3e;
+            border-radius: 8px;
+            padding: 11px;
+            width: 100%;
+            margin: 15px 0;
+        }
+        @media(max-width:700px) {
+            .history-stats { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 70">
+                <path d="M32 3 57 12v20c0 16-10 27-25 35C17 59 7 48 7 32V12L32 3Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M14 31s7-12 18-12 18 12 18 12-7 12-18 12S14 31 14 31Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="32" cy="31" r="6" fill="currentColor"/>
+            </svg>
+            <span><strong>TRUST<span>LENS</span></strong><small>Catch the Impersonation</small></span>
+        </a>
+        <nav class="nav-links">
+            <a class="nav-link" href="index.html">⌂ Dashboard</a>
+            <a class="nav-link" href="scanner.html">▱ Message Scanner</a>
+            <a class="nav-link active" href="history.html">◷ Scan History</a>
+<a class="nav-link" href="threat.html">♧ Threat Intelligence</a>
+            <a class="nav-link" href="feedback.html"><span class="nav-icon">▧</span>Feedback Centre</a>
+            <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+            <a class="nav-link" href="settings.html">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <label class="search-box">
+                <span>⌕</span>
+                <input type="search" placeholder="Search messages, threats...">
+            </label>
+            <div class="top-actions">
+                <button class="icon-button">♧</button>
+                <button class="team-button">TRUSTLENS Team ⌄</button>
+            </div>
+        </header>
+
+        <section class="history-content">
+            <div class="history-heading">
+                <p style="color:#ff4148;">SECURITY CENTER / SCAN HISTORY</p>
+                <h1>Scan History</h1>
+                <p>Review previously analysed messages and their security assessments.</p>
+            </div>
+
+            <div class="history-stats">
+                <div class="history-card">
+                    <span class="muted">Total Scans</span>
+                    <h2 id="historyTotalCount">—</h2>
+                    <span class="muted">Messages analysed</span>
+                </div>
+                <div class="history-card">
+                    <span class="muted">Threats Found</span>
+                    <h2 id="historyThreatCount" style="color:#ff4148;">—</h2>
+                    <span class="muted">Suspicious messages</span>
+                </div>
+                <div class="history-card">
+                    <span class="muted">Safe Messages</span>
+                    <h2 id="historySafeCount" style="color:#35df9d;">—</h2>
+                    <span class="muted">Low-risk messages</span>
+                </div>
+            </div>
+
+            <div class="history-table">
+                <h2>Recent Scans</h2>
+                <input class="history-search" id="historySearch" placeholder="Search scanned messages...">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Message Preview</th>
+                            <th>Type</th>
+                            <th>Risk Level</th>
+                            <th>Scan Time</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyRows">
+                        <tr><td colspan="4">Loading saved scans…</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script>
+const historyInput = document.getElementById("historySearch");
+const historyRows = document.getElementById("historyRows");
+function filterHistory() {
+  const query = historyInput.value.trim().toLocaleLowerCase();
+  historyRows.querySelectorAll("tr[data-scan]").forEach(row => { row.hidden = !row.textContent.toLocaleLowerCase().includes(query); });
+}
+function historyTime(value) {
+  if (!value) return "Time unavailable";
+  const date = new Date(/(?:Z|[+-]\d{2}:?\d{2})$/i.test(value) ? value : value.replace(" ", "T") + "Z");
+  return Number.isNaN(date.getTime()) ? value : date.toLocaleString();
+}
+historyInput.addEventListener("input", filterHistory);
+fetch("/api/scans?limit=all", {headers:{Accept:"application/json"}}).then(response => {
+  if (!response.ok) throw new Error("History could not be loaded");
+  return response.json();
+}).then(scans => {
+  scans = Array.isArray(scans) ? scans : [];
+  document.getElementById("historyThreatCount").textContent = scans.filter(scan => scan.status === "Threat").length.toLocaleString();
+  document.getElementById("historySafeCount").textContent = scans.filter(scan => scan.status === "Safe").length.toLocaleString();
+  document.getElementById("historyTotalCount").textContent = scans.length.toLocaleString();
+  historyRows.replaceChildren();
+  if (!scans.length) { const row=document.createElement("tr"), cell=document.createElement("td"); cell.colSpan=4; cell.textContent="No scans have been recorded yet."; row.appendChild(cell); historyRows.appendChild(row); return; }
+  scans.forEach(scan => {
+    const row=document.createElement("tr"); row.dataset.scan="true";
+    const message=document.createElement("td"); message.textContent=scan.message || "(Empty message)";
+    const channel=document.createElement("td"); channel.textContent=scan.channel || "Unknown";
+    const riskCell=document.createElement("td"), risk=document.createElement("span"); risk.className="risk"+(scan.risk==="Low"?" low":scan.risk==="Medium"?" medium":""); risk.textContent=scan.risk || "Unknown"; riskCell.appendChild(risk);
+    const time=document.createElement("td"); time.textContent=historyTime(scan.created_at);
+    row.append(message,channel,riskCell,time); historyRows.appendChild(row);
+  });
+  filterHistory();
+}).catch(() => {
+  historyRows.replaceChildren(); const row=document.createElement("tr"), cell=document.createElement("td"); cell.colSpan=4; cell.textContent="Scan history is unavailable. Check the Flask server and reload."; row.appendChild(cell); historyRows.appendChild(row);
+});
+</script>
+</body>
+</html>

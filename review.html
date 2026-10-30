@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Feedback Review</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .review-content { padding: 25px; }
+        .review-panel { background: #0d1011; border: 1px solid #292f32; border-radius: 14px; padding: 22px; margin: 18px 0; }
+        .review-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 18px 0; }
+        .review-summary article { min-width: 0; padding: 16px 18px; border: 1px solid #292f32; border-radius: 12px; background: linear-gradient(135deg, #101516, #090b0c); }
+        .review-summary span, .review-summary strong { display: block; }
+        .review-summary span { color: #aeb7c2; font-size: 12px; }
+        .review-summary strong { margin-top: 8px; font-size: 26px; }
+        .review-summary .pending { color: #ffc13d; }
+        .review-summary .reviewed { color: #8ba7ff; }
+        .review-summary .resolved { color: #39dfa0; }
+        .review-panel input { padding: 10px; background: #080b0c; color: white; border: 1px solid #343b40; border-radius: 8px; }
+        .review-card { border: 1px solid #343b40; border-radius: 10px; padding: 16px; margin: 12px 0; }
+        .review-card p { overflow-wrap: anywhere; }
+        .review-card button, .review-panel button { margin: 8px 8px 0 0; padding: 10px 14px; background: #ff343f; color: white; border: 0; border-radius: 7px; cursor: pointer; }
+        .review-card button:disabled, .review-panel button:disabled { opacity: .55; cursor: wait; }
+        .review-status { color: #65d69a; font-weight: 600; }
+        #review-message { min-height: 1.5em; }
+        @media (max-width: 760px) { .review-summary { grid-template-columns: 1fr; } .review-content { padding: 16px 12px; } }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html"><strong>TRUSTLENS</strong><small>Catch the Impersonation</small></a>
+        <nav class="nav-links">
+            <a class="nav-link" href="index.html">Dashboard</a>
+            <a class="nav-link" href="scanner.html">Message Scanner</a>
+            <a class="nav-link" href="history.html">Scan History</a>
+            <a class="nav-link" href="feedback.html">Feedback Centre</a>
+            <a class="nav-link active" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+        </nav>
+    </aside>
+    <main class="main-area">
+        <header class="topbar"><h3>TRUSTLENS Review</h3></header>
+        <section class="review-content">
+            <p style="color:#ff343f">SECURITY CENTER / PRIVATE REVIEW</p>
+            <h1>Feedback Review Centre</h1>
+            <p>Challenges require human review. Changing feedback status does not alter the detector's scan result.</p>
+            <section class="review-summary" aria-label="Feedback review summary">
+                <article><span>Pending</span><strong id="review-pending-count" class="pending" aria-live="polite">—</strong></article>
+                <article><span>Reviewed</span><strong id="review-reviewed-count" class="reviewed" aria-live="polite">—</strong></article>
+                <article><span>Resolved</span><strong id="review-resolved-count" class="resolved" aria-live="polite">—</strong></article>
+            </section>
+            <div class="review-panel">
+                <label for="review-token">Review token (only needed when accessing remotely)</label>
+                <input id="review-token" type="password" autocomplete="off" maxlength="512">
+                <button id="load-review" type="button">Load queue</button>
+                <p>Local access needs no token. For remote access, configure <code>TRUSTLENS_REVIEW_TOKEN</code> on the Flask server with a secret of at least 32 characters, then enter it here. The token is not saved in the browser.</p>
+                <p id="review-message" role="status" aria-live="polite">Queue data is available only from this machine or with a configured review token.</p>
+            </div>
+            <div id="review-queue" aria-live="polite"></div>
+        </section>
+    </main>
+</div>
+<script src="review.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Threat Intelligence</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .threat-content { padding: 24px; }
+        .threat-heading { margin-bottom: 22px; }
+        .threat-heading h1 { font-size: 28px; margin: 8px 0; }
+        .muted { color: #aeb7c2; }
+        .intel-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .intel-card, .intel-panel {
+            background: #0e1112;
+            border: 1px solid #303438;
+            border-radius: 12px;
+            padding: 20px;
+        }
+        .intel-card strong { display:block; font-size:27px; margin:12px 0 5px; }
+        .intel-panel { margin-bottom:18px; }
+        .intel-panel h2 { font-size:18px; margin:0 0 18px; }
+        .intel-row {
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            gap:12px;
+            padding:15px 0;
+            border-top:1px solid #292f32;
+        }
+        .intel-row strong, .intel-row small { display:block; }
+        .intel-row small { color:#aeb7c2; margin-top:5px; }
+        .severity {
+            padding:6px 12px;
+            border-radius:20px;
+            background:#381316;
+            color:#ff555b;
+            font-size:11px;
+            white-space:nowrap;
+        }
+        .severity.medium { background:#382b12; color:#ffc13d; }
+        .severity.low { background:#103024; color:#35df9d; }
+        .domain-list {
+            display:grid;
+            grid-template-columns:repeat(2,1fr);
+            gap:12px;
+        }
+        .domain {
+            background:#171b1e;
+            padding:15px;
+            border-radius:9px;
+            color:#ff666b;
+            overflow-wrap:anywhere;
+        }
+        @media(max-width:800px) {
+            .intel-grid,.domain-list { grid-template-columns:1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 70">
+                <path d="M32 3 57 12v20c0 16-10 27-25 35C17 59 7 48 7 32V12L32 3Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M14 31s7-12 18-12 18 12 18 12-7 12-18 12S14 31 14 31Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="32" cy="31" r="6" fill="currentColor"/>
+            </svg>
+            <span><strong>TRUST<span>LENS</span></strong><small>Catch the Impersonation</small></span>
+        </a>
+        <nav class="nav-links">
+            <a class="nav-link" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+            <a class="nav-link" href="scanner.html"><span class="nav-icon">▱</span>Message Scanner</a>
+            <a class="nav-link" href="history.html"><span class="nav-icon">◷</span>Scan History</a>
+            <a class="nav-link active" href="threat.html"><span class="nav-icon">♧</span>Threat Intelligence</a>
+            <a class="nav-link" href="feedback.html"><span class="nav-icon">▧</span>Feedback Centre</a>
+            <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+            <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <label class="search-box">
+                <span>⌕</span>
+                <input type="search" placeholder="Search messages, threats...">
+            </label>
+            <div class="top-actions">
+                <button class="icon-button">♧</button>
+                <button class="team-button">TRUSTLENS Team ⌄</button>
+            </div>
+        </header>
+
+        <section class="threat-content">
+            <div class="threat-heading">
+                <p style="color:#ff4148;">SECURITY CENTER / THREAT INTELLIGENCE</p>
+                <h1>Threat Intelligence</h1>
+                <p class="muted">Understand emerging threats and common online scam techniques.</p>
+            </div>
+
+            <div class="intel-grid">
+                <div class="intel-card">
+                    <span class="muted">Threats Identified</span>
+                    <strong id="intelThreatCount" style="color:#ff454b;">—</strong>
+                    <small class="muted">Saved suspicious scans</small>
+                </div>
+                <div class="intel-card">
+                    <span class="muted">Threat Categories</span>
+                    <strong id="intelCategoryCount">—</strong>
+                    <small class="muted">Tracked categories</small>
+                </div>
+                <div class="intel-card">
+                    <span class="muted">High-Risk Alerts</span>
+                    <strong id="intelHighRiskCount" style="color:#ffc13d;">—</strong>
+                    <small class="muted">Saved high-risk scans</small>
+                </div>
+            </div>
+
+            <div class="intel-panel">
+                <h2>Latest Threat Alerts</h2>
+
+                <div id="allDetectedThreats" aria-live="polite"><p class="muted">Loading saved threat records…</p></div>
+            </div>
+
+            <div class="intel-panel">
+                <h2>Common Threat Categories</h2>
+                <div class="intel-grid">
+                    <div class="intel-card">✉ <strong>Phishing</strong><small class="muted">Deceptive messages and links.</small></div>
+                    <div class="intel-card">♙ <strong>Impersonation</strong><small class="muted">Fake identities and senders.</small></div>
+                    <div class="intel-card">₹ <strong>Financial Fraud</strong><small class="muted">Fraudulent payment requests.</small></div>
+                </div>
+            </div>
+
+            <div class="intel-panel">
+                <h2>Example Suspicious Domains</h2>
+                <p class="muted">Illustrative examples only — these are not verified live threat intelligence.</p>
+                <div class="domain-list">
+                    <div class="domain">secure-bank-example.invalid</div>
+                    <div class="domain">claim-prize-example.invalid</div>
+                    <div class="domain">verify-kyc-example.invalid</div>
+                    <div class="domain">free-reward-example.invalid</div>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+<script>
+Promise.all([fetch("/api/dashboard/stats").then(r=>{if(!r.ok)throw new Error();return r.json();}),fetch("/api/threats?limit=all").then(r=>{if(!r.ok)throw new Error();return r.json();})]).then(([stats,threats])=>{
+  document.getElementById("intelThreatCount").textContent=Number(stats.threats_detected||0).toLocaleString();
+  document.getElementById("intelHighRiskCount").textContent=Number(stats.high_risk_alerts||0).toLocaleString();
+  const counts=new Set(); (Array.isArray(threats)?threats:[]).forEach(row=>String(row.threat_type||"").split(",").map(v=>v.trim()).filter(Boolean).forEach(v=>counts.add(v)));
+  document.getElementById("intelCategoryCount").textContent=counts.size.toLocaleString();
+  const target=document.getElementById("allDetectedThreats"); target.replaceChildren();
+  if(!threats.length){const note=document.createElement("p");note.className="muted";note.textContent="No suspicious scans have been recorded.";target.appendChild(note);return;}
+  threats.forEach(threat=>{const row=document.createElement("div");row.className="intel-row";const copy=document.createElement("div");const title=document.createElement("strong");title.textContent=threat.threat_type||"Threat category unavailable";const detail=document.createElement("small");detail.textContent=`${threat.channel||"Unknown channel"} · ${threat.created_at||"Time unavailable"} · ${threat.message||""}`;copy.append(title,detail);const severity=document.createElement("span");severity.className="severity"+(threat.risk==="Medium"||threat.risk==="Low"?" medium":"");severity.textContent=threat.risk||"Unknown";row.append(copy,severity);target.appendChild(row);});
+}).catch(()=>{const target=document.getElementById("allDetectedThreats");target.replaceChildren();const note=document.createElement("p");note.className="muted";note.textContent="Threat records are unavailable. Check the Flask server and reload.";target.appendChild(note);});
+</script>
+</body>
+</html>

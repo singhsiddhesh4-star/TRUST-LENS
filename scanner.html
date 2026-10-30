@@ -1,0 +1,192 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Message Scanner</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="scanner.css">
+</head>
+<body>
+
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="index.html">
+            <svg class="brand-mark" viewBox="0 0 64 70">
+                <path d="M32 3 57 12v20c0 16-10 27-25 35C17 59 7 48 7 32V12L32 3Z" fill="none" stroke="currentColor" stroke-width="4"/>
+                <path d="M14 31s7-12 18-12 18 12 18 12-7 12-18 12S14 31 14 31Z" fill="none" stroke="currentColor" stroke-width="3"/>
+                <circle cx="32" cy="31" r="6" fill="currentColor"/>
+            </svg>
+            <span><strong>TRUST<span>LENS</span></strong><small>Catch the Impersonation</small></span>
+        </a>
+
+        <nav class="nav-links">
+    <a class="nav-link" href="index.html">
+        <span class="nav-icon">⌂</span>Dashboard
+    </a>
+
+    <a class="nav-link active" href="scanner.html">
+        <span class="nav-icon">▱</span>Message Scanner
+    </a>
+
+    <a class="nav-link" href="history.html">
+        <span class="nav-icon">◷</span>Scan History
+    </a>
+
+    <a class="nav-link" href="threat.html">
+        <span class="nav-icon">♧</span>Threat Intelligence
+    </a>
+
+    <a class="nav-link" href="feedback.html"><span class="nav-icon">▧</span>Feedback Centre</a>
+    <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+
+    <a class="nav-link" href="settings.html">
+    <span class="nav-icon">⚙</span>Settings
+</a>
+</nav>
+
+        <div class="sidebar-promo">
+            <div class="promo-art"></div>
+            <h2>Stay Alert<br>Stay <span>Safe</span></h2>
+            <p>Detect. Understand. Protect.<br>With TRUSTLENS.</p>
+        </div>
+
+        <div class="sidebar-user">
+            <div class="avatar">●</div>
+            <div><strong>User</strong><small>Free Plan</small></div>
+            <span class="user-chevron">›</span>
+        </div>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <label class="search-box">
+                <span>⌕</span>
+                <input type="search" placeholder="Search messages, threats...">
+            </label>
+            <div class="top-actions">
+                <button class="icon-button">♧</button>
+                <button class="team-button">
+                    <span class="team-avatar">T</span>
+                    TRUSTLENS Team ⌄
+                </button>
+            </div>
+        </header>
+
+        <section class="dashboard-content">
+
+            <div style="margin:10px 0 25px;">
+                <p style="color:#ff4148;font-size:14px;">SECURITY CENTER / MESSAGE SCANNER</p>
+                <h1 style="font-size:28px;margin:8px 0;">Message Scanner</h1>
+                <p style="color:#aeb7c2;">Analyse suspicious messages and identify potential digital threats.</p>
+            </div>
+
+            <div class="scanner-layout">
+
+                <section class="panel scanner-input-panel">
+                    <h2>Analyse a Message</h2>
+                    <p class="scanner-description">Paste a suspicious message, email or URL below.</p>
+
+                    <div class="input-label">Select Message Type</div>
+
+                    <div class="scanner-types">
+                        <button class="scanner-type selected" data-type="SMS">✉ SMS</button>
+                        <button class="scanner-type" data-type="Email">▤ Email</button>
+                        <button class="scanner-type" data-type="WhatsApp">WhatsApp</button>
+                        <button class="scanner-type" data-type="URL">🔗 URL</button>
+                    </div>
+
+                    <div class="input-label">Paste Your Message</div>
+
+                    <textarea id="messageInput" placeholder="Example: Your bank account will be blocked! Verify your KYC immediately by clicking this link..."></textarea>
+
+                    <div class="input-footer">
+                        <span id="charCount">0 characters</span>
+                        <span>Do not enter real passwords or OTPs.</span>
+                    </div>
+
+                    <label class="input-label" for="senderInput">Sender or domain (optional)</label>
+                    <input class="sender-input" id="senderInput" type="text" maxlength="254" placeholder="Example: alerts@example.com">
+                    <small class="scanner-description">This sender value is user supplied and cannot be authenticated by TRUSTLENS.</small>
+
+                    <button class="scan-button" id="scanButton">
+                        ⌕ &nbsp; Analyse Message
+                    </button>
+
+                    <div class="privacy-note">
+                        <span>⬡</span>
+                        Messages and optional sender details are stored in this local database. Do not enter real passwords, OTPs or UPI PINs. Risk assessments are heuristic, not guaranteed verdicts; independently verify suspicious messages.
+                    </div>
+                </section>
+
+                <section class="panel scanner-info-panel">
+                    <h2>What TRUSTLENS Checks</h2>
+
+                    <div class="check-item">
+                        <span>⌕</span>
+                        <div><strong>Suspicious URLs</strong><small>Detects misleading and disguised links.</small></div>
+                    </div>
+
+                    <div class="check-item">
+                        <span>⚠</span>
+                        <div><strong>Urgency & Threats</strong><small>Identifies pressure tactics and alarming language.</small></div>
+                    </div>
+
+                    <div class="check-item">
+                        <span>♙</span>
+                        <div><strong>Credential Requests</strong><small>Finds requests for passwords, OTPs and banking details.</small></div>
+                    </div>
+
+                    <div class="check-item">
+                        <span>◎</span>
+                        <div><strong>Sender Inconsistency</strong><small>Highlights suspicious sender or domain information.</small></div>
+                    </div>
+
+                    <div class="check-item">
+                        <span>◈</span>
+                        <div><strong>Missing Provenance</strong><small>Checks whether the message source can be verified.</small></div>
+                    </div>
+                </section>
+
+            </div>
+
+            <section class="panel result-panel" id="resultPanel">
+                <div class="result-heading">
+                    <h2>Analysis Results</h2>
+                    <span class="waiting-label" id="resultStatus">AWAITING MESSAGE</span>
+                </div>
+
+                <div class="empty-result" id="emptyResult">
+                    <div>⌕</div>
+                    <h3>No message analysed yet</h3>
+                    <p>Submit a message above to see its security assessment.</p>
+                </div>
+
+                <div id="analysisResult" hidden>
+                    <div class="risk-summary">
+                        <div>
+                            <small>DETECTED RISK LEVEL</small>
+                            <h2 id="riskLevel">Low Risk</h2>
+                        </div>
+                    <div class="risk-score" id="riskScore">0/10</div>
+                    </div>
+                    <h3>Evidence Found</h3>
+                    <ul id="evidenceList"></ul>
+                    <div class="recommendation">
+                        <strong>Recommended Action</strong>
+                        <p id="recommendationText"></p>
+                    </div>
+                    <a class="scan-button" id="challengeResult" href="feedback.html" hidden>Challenge this result</a>
+                </div>
+            </section>
+
+        </section>
+    </main>
+</div>
+
+<script src="scanner.js?v=score-scale-10"></script>
+</body>
+</html>

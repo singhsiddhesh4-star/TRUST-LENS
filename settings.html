@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Settings</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .settings-content {
+            padding: 25px;
+        }
+
+        .settings-card {
+            background: #0d1011;
+            border: 1px solid #292f32;
+            border-radius: 14px;
+            padding: 24px;
+            margin: 20px 0;
+            max-width: 850px;
+        }
+
+        .setting-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            padding: 18px 0;
+            border-bottom: 1px solid #292f32;
+        }
+
+        .setting-row:last-child {
+            border-bottom: none;
+        }
+
+        .setting-row p {
+            color: #aebbc7;
+            margin: 6px 0 0;
+            font-size: 14px;
+        }
+
+        .setting-row select {
+            background: #080b0c;
+            color: white;
+            border: 1px solid #343b40;
+            padding: 10px;
+            border-radius: 7px;
+        }
+
+        .setting-row input {
+            accent-color: #ff343f;
+            width: 19px;
+            height: 19px;
+            cursor: pointer;
+        }
+
+        .settings-button {
+            background: #ff343f;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        #save-message {
+            color: #65d69a;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="index.html">
+            <strong>TRUSTLENS</strong>
+            <small>Catch the Impersonation</small>
+        </a>
+
+        <nav class="nav-links">
+            <a class="nav-link" href="index.html">⌂ Dashboard</a>
+            <a class="nav-link" href="scanner.html">▱ Message Scanner</a>
+            <a class="nav-link" href="history.html">◷ Scan History</a>
+            <a class="nav-link" href="threat.html">♧ Threat Intelligence</a>
+            <a class="nav-link" href="feedback.html">▧ Feedback Centre</a>
+            <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+            <a class="nav-link active" href="settings.html">⚙ Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+
+        <header class="topbar">
+            <h3>TRUSTLENS Team</h3>
+        </header>
+
+        <section class="settings-content">
+
+            <p style="color:#ff343f;">SECURITY CENTER / SETTINGS</p>
+            <h1>Settings</h1>
+            <p>Manage your TRUSTLENS preferences.</p>
+
+            <div class="settings-card">
+                <h2>General Preferences</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Desktop Notifications</strong>
+                        <p>Enable security alerts and notifications.</p>
+                    </div>
+                    <input type="checkbox" id="notifications" checked>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Email Alerts</strong>
+                        <p>Receive important threat notifications.</p>
+                    </div>
+                    <input type="checkbox" id="email-alerts">
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Automatic Message Analysis</strong>
+                        <p>Enable automatic analysis when supported.</p>
+                    </div>
+                    <input type="checkbox" id="auto-analysis">
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2>Detection Preferences</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Detection Sensitivity</strong>
+                        <p>Choose how strictly suspicious messages are flagged.</p>
+                    </div>
+
+                    <select id="sensitivity">
+                        <option>Low</option>
+                        <option selected>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Show Risk Evidence</strong>
+                        <p>Display reasons behind suspicious message alerts.</p>
+                    </div>
+                    <input type="checkbox" id="evidence" checked>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <h2>Privacy</h2>
+
+                <div class="setting-row">
+                    <div>
+                        <strong>Save Scan History</strong>
+                        <p>Allow TRUSTLENS to retain your scan records.</p>
+                    </div>
+                    <input type="checkbox" id="save-history" checked>
+                </div>
+            </div>
+
+            <button class="settings-button" onclick="saveSettings()">
+                Save Settings
+            </button>
+
+            <p id="save-message"></p>
+
+        </section>
+    </main>
+</div>
+
+<script>
+function saveSettings() {
+    const settings = {
+        notifications: document.getElementById("notifications").checked,
+        emailAlerts: document.getElementById("email-alerts").checked,
+        autoAnalysis: document.getElementById("auto-analysis").checked,
+        sensitivity: document.getElementById("sensitivity").value,
+        evidence: document.getElementById("evidence").checked,
+        saveHistory: document.getElementById("save-history").checked
+    };
+
+    localStorage.setItem("trustlensSettings", JSON.stringify(settings));
+
+    document.getElementById("save-message").textContent =
+        "Settings saved successfully!";
+}
+</script>
+
+</body>
+</html>

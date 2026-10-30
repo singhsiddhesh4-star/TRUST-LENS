@@ -1,0 +1,136 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TRUSTLENS | Feedback Centre</title>
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+        .feedback-content {
+            padding: 25px;
+        }
+
+        .feedback-card {
+            background: #0d1011;
+            border: 1px solid #292f32;
+            border-radius: 14px;
+            padding: 25px;
+            max-width: 750px;
+        }
+
+        .feedback-card label {
+            display: block;
+            margin: 18px 0 8px;
+            font-weight: 600;
+        }
+
+        .feedback-card input,
+        .feedback-card select,
+        .feedback-card textarea {
+            width: 100%;
+            padding: 13px;
+            background: #080b0c;
+            color: white;
+            border: 1px solid #343b40;
+            border-radius: 8px;
+            font: inherit;
+        }
+
+        .feedback-card textarea {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .feedback-card button {
+            margin-top: 20px;
+            padding: 13px 24px;
+            background: #ff343f;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .feedback-card button:hover {
+            background: #d92330;
+        }
+
+        #feedback-message {
+            margin-top: 15px;
+            color: #65d69a;
+        }
+
+        #feedback-message.is-error {
+            color: #ff737a;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app-shell">
+
+    <aside class="sidebar">
+        <a class="brand" href="index.html">
+            <strong>TRUSTLENS</strong>
+            <small>Catch the Impersonation</small>
+        </a>
+
+        <nav class="nav-links">
+            <a class="nav-link" href="index.html">⌂ Dashboard</a>
+            <a class="nav-link" href="scanner.html">▱ Message Scanner</a>
+            <a class="nav-link" href="history.html">◷ Scan History</a>
+            <a class="nav-link" href="threat.html">♧ Threat Intelligence</a>
+            <a class="nav-link active" href="feedback.html">▧ Feedback Centre</a>
+            <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+            <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+        </nav>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <h3>TRUSTLENS Team</h3>
+        </header>
+
+        <section class="feedback-content">
+            <p style="color:#ff343f;">SECURITY CENTER / FEEDBACK</p>
+            <h1>Feedback Centre</h1>
+            <p>Challenge an analysis to send it for human review. A challenge does not change the detector result.</p>
+
+            <div class="feedback-card">
+                <h2>Submit Your Feedback</h2>
+                <p>Feedback is linked to an existing scan and remains Pending until reviewed.</p>
+
+                <form id="feedback-form">
+                    <label for="feedback-scan-id">Saved scan ID</label>
+                    <input id="feedback-scan-id" type="number" min="1" step="1" required>
+
+                    <label for="feedback-type">Feedback Type</label>
+                    <select id="feedback-type" required>
+                        <option value="">Select an option</option>
+                        <option value="False Positive">False Positive — this legitimate message was marked suspicious</option>
+                        <option value="Missed Threat">Missed Threat — this suspicious message was marked safe</option>
+                        <option value="Other">Other</option>
+                    </select>
+
+                    <label for="feedback-details">Describe your feedback</label>
+                    <textarea id="feedback-details"
+                              maxlength="2000"
+                              placeholder="Write your feedback here..."
+                              required></textarea>
+
+                    <button type="submit">Submit Feedback</button>
+                    <p id="feedback-message" role="status" aria-live="polite"></p>
+                </form>
+            </div>
+            <p class="privacy-note">Submitted messages and optional sender details are stored in the local application database. Do not enter real passwords, OTPs, UPI PINs, or other secrets. TRUSTLENS gives heuristic assessments, not guaranteed verdicts; independently verify suspicious communications. Feedback explanations are stored with the scan ID and visible only to local reviewers.</p>
+            <p><a href="review.html">Open local feedback review queue</a></p>
+        </section>
+    </main>
+</div>
+
+<script src="feedback.js"></script>
+</body>
+</html>

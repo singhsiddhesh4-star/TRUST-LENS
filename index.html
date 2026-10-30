@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TRUSTLENS | Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#">
+        <svg class="brand-mark" viewBox="0 0 64 70" aria-hidden="true">
+          <path d="M32 3 57 12v20c0 16-10 27-25 35C17 59 7 48 7 32V12L32 3Z" fill="none" stroke="currentColor" stroke-width="4"/>
+          <path d="M14 31s7-12 18-12 18 12 18 12-7 12-18 12S14 31 14 31Z" fill="none" stroke="currentColor" stroke-width="3"/>
+          <circle cx="32" cy="31" r="6" fill="currentColor"/>
+        </svg>
+        <span><strong>TRUST<span>LENS</span></strong><small>Catch the Impersonation</small></span>
+      </a>
+
+      <nav class="nav-links">
+        <a class="nav-link active" href="index.html"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a class="nav-link" href="scanner.html"><span class="nav-icon">▱</span>Message Scanner</a>
+        <a class="nav-link" href="history.html"><span class="nav-icon">◷</span>Scan History</a>
+        <a class="nav-link" href="threat.html"><span class="nav-icon">♧</span>Threat Intelligence</a>
+        <a class="nav-link" href="feedback.html"><span class="nav-icon">▧</span>Feedback Centre</a>
+        <a class="nav-link" href="review.html"><span class="nav-icon">☑</span>Feedback Review</a>
+        <a class="nav-link" href="settings.html"><span class="nav-icon">⚙</span>Settings</a>
+      </nav>
+
+      <div class="sidebar-promo">
+        <div class="promo-art"></div>
+        <h2>Stay Alert<br>Stay <span>Safe</span></h2>
+        <p>Detect. Understand. Protect.<br>With TRUSTLENS.</p>
+      </div>
+
+      <div class="sidebar-user">
+        <div class="avatar">●</div>
+        <div><strong>User</strong><small>Free Plan</small></div>
+        <span class="user-chevron">›</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <label class="search-box">
+          <span>⌕</span>
+          <input id="dashboardSearch" type="search" placeholder="Search messages, threats..." aria-controls="dashboardSearchResults" aria-expanded="false" />
+        </label>
+        <div class="top-actions">
+          <button class="icon-button notification" aria-label="Notifications">♧<i></i></button>
+          <button class="team-button"><span class="team-avatar">T</span> TRUSTLENS Team <span>⌄</span></button>
+        </div>
+      </header>
+      <div id="dashboardSearchResults" class="search-results" role="status" aria-live="polite" hidden></div>
+
+      <section class="dashboard-content">
+        <p id="dashboardStatus" class="dashboard-status" role="status" aria-live="polite">Loading dashboard data...</p>
+        <section class="welcome">
+          <div class="welcome-copy">
+            <p>Welcome to <span>TRUSTLENS</span></p>
+            <h1>Your Digital Safety <em>Command Centre</em></h1>
+            <div class="welcome-subtitle">Analyse suspicious messages, detect phishing attempts and stay protected from online threats.</div>
+          </div>
+          <div class="globe-art" aria-hidden="true"><div class="globe"></div></div>
+          <div class="protection-pill"><span>⬡</span><div>Real-time Protection<br>for a Safer Tomorrow</div></div>
+        </section>
+
+        <section class="stats-grid">
+          <article class="stat-card green">
+            <div class="stat-icon">✉</div><div class="stat-info"><strong id="totalScans">—</strong><small>Messages Scanned</small></div><div class="mini-bars"></div>
+          </article>
+          <article class="stat-card red">
+            <div class="stat-icon">!</div><div class="stat-info"><strong id="threatsDetected">—</strong><small>Threats Detected</small></div><div class="mini-bars"></div>
+          </article>
+          <article class="stat-card green">
+            <div class="stat-icon">✓</div><div class="stat-info"><strong id="safeMessages">—</strong><small>Safe Messages</small></div><div class="mini-bars"></div>
+          </article>
+          <article class="stat-card red">
+            <div class="stat-icon">△</div><div class="stat-info"><strong id="highRiskAlerts">—</strong><small>High-Risk Alerts</small></div><div class="mini-bars"></div>
+          </article>
+        </section>
+
+        <section class="charts-grid">
+          <article class="panel risk-panel">
+            <div class="panel-heading"><h2>Risk Distribution</h2><select class="period-select dashboard-period" aria-label="Filter risk distribution by time"><option value="all">All Scans</option><option value="today">Today</option><option value="7d">Last 7 Days</option><option value="30d">Last 30 Days</option></select></div>
+            <div class="risk-content">
+              <div class="donut" id="riskDonut"><div><strong id="riskTotalScans">—</strong><small>Total Scans</small></div></div>
+              <div class="legend">
+                <div><i class="critical"></i><span>Critical Risk</span><b id="riskCritical">—</b></div>
+                <div><i class="high"></i><span>High Risk</span><b id="riskHigh">—</b></div>
+                <div><i class="medium"></i><span>Medium Risk</span><b id="riskMedium">—</b></div>
+                <div><i class="low"></i><span>Low Risk</span><b id="riskLow">—</b></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel threat-panel">
+            <div class="panel-heading"><h2>Threat Types Detected</h2><select class="period-select dashboard-period" aria-label="Filter threat categories by time"><option value="all">All Scans</option><option value="today">Today</option><option value="7d">Last 7 Days</option><option value="30d">Last 30 Days</option></select></div>
+            <div class="bar-chart">
+              <div class="y-labels" id="threatAxis"><span>—</span><span>—</span><span>—</span><span>—</span><span>0</span></div>
+              <div class="bars" id="threatBars"><div class="dashboard-empty">Loading threat categories...</div></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="bottom-grid">
+          <article class="panel activity-panel">
+            <div class="panel-heading"><h2>Recent Scan Activity</h2><a href="history.html">View All →</a></div>
+            <div class="activity-table">
+              <div class="table-row table-head dashboard-row"><span>Message Preview</span><span>Channel</span><span>Risk</span><span>Status</span><span>Time</span></div>
+              <div id="recentScansRows"><div class="dashboard-empty">Loading recent scans...</div></div>
+            </div>
+          </article>
+
+          <article class="panel latest-panel">
+            <div class="panel-heading"><h2>Latest Detected Threats</h2><a href="threat.html">View All →</a></div>
+            <div class="threat-list" id="latestThreats"><div class="dashboard-empty">Loading latest threats...</div></div>
+          </article>
+        </section>
+
+        <section class="panel education-panel">
+          <div class="panel-heading"><h2>Common Threat Categories</h2><span class="section-caption">Security awareness</span></div>
+          <div class="education-grid">
+            <article class="education-card"><span aria-hidden="true">✉</span><div><h3>Phishing</h3><p>Deceptive messages and links designed to steal information.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">♙</span><div><h3>Impersonation</h3><p>Fake identities and senders pretending to represent trusted organisations.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">₹</span><div><h3>Financial Fraud</h3><p>Fraudulent payment requests, transfers and financial scams.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">⌑</span><div><h3>Credential Theft</h3><p>Attempts to steal passwords, OTPs, PINs or login details.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">◎</span><div><h3>Malicious Domains</h3><p>Suspicious websites and deceptive domains designed to mislead users.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">⚑</span><div><h3>Social Engineering</h3><p>Psychological manipulation that pressures people to reveal information or act unsafely.</p></div></article>
+            <article class="education-card"><span aria-hidden="true">▣</span><div><h3>Fake Job and Recruitment Scams</h3><p>Fraudulent employment offers requesting fees or sensitive information.</p></div></article>
+          </div>
+        </section>
+
+        <section class="panel examples-panel">
+          <div class="panel-heading"><h2>Example Suspicious Domains</h2><span class="domain-warning">Illustrative only</span></div>
+          <p class="section-caption">Illustrative examples only — these are not verified live threat intelligence.</p>
+          <div class="domain-grid" aria-label="Illustrative example domains">
+            <code>secure-bank-example.invalid</code><code>claim-prize-example.invalid</code>
+            <code>verify-kyc-example.invalid</code><code>free-reward-examplme.invalid</code>
+            <code>account-security-example.invalid</code><code>urgent-payment-example.invalid</code>
+            <code>fake-delivery-example.invalid</code>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
